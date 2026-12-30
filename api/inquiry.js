@@ -155,22 +155,66 @@ function buildEmailContent(payload) {
   return { subject, text, html };
 }
 
-async function sendViaGmailSmtp({ to, replyTo, subject, text, html }) {
+function cleanEnvValue(value, { stripSpaces = false } = {}) {
+  if (value === null || value === undefined) return "";
+  let cleaned = String(value).trim();
+  if (
+    cleaned.length >= 2 &&
+    ((cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+      (cleaned.startsWith("'") && cleaned.endsWith("'")))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  return stripSpaces ? cleaned.replace(/\s+/g, "") : cleaned;
+}
+
+function classifySendError(provider, err) {
+  const prefix = provider === "gmail-smtp" ? "GMAIL" : "RESEND";
+  if (err?.code === "MODULE_NOT_FOUND") return `${prefix}_MODULE_NOT_FOUND`;
+  if (provider === "gmail-smtp") {
+    if (err?.code === "EAUTH" || err?.responseCode === 535 || err?.responseCode === 534) {
+      return "GMAIL_AUTH";
+    }
+    if (
+      ["ECONNECTION", "ETIMEDOUT", "ESOCKET", "ENOTFOUND", "ECONNREFUSED", "EHOSTUNREACH"].includes(
+        err?.code
+      )
+    ) {
+      return "GMAIL_CONNECT";
+    }
+    const rawCode = String(err?.code || err?.responseCode || "ERROR")
+      .toUpperCase()
+      .replace(/[^A-Z0-9_]/g, "")
+      .slice(0, 24);
+    return `GMAIL_${rawCode || "ERROR"}`;
+  }
+  if (err?.status) return `RESEND_${err.status}`;
+  if (err?.name === "TimeoutError" || err?.name === "AbortError") {
+    return "RESEND_TIMEOUT";
+  }
+  return "RESEND_ERROR";
+}
+
+async function sendViaGmailSmtp({ user, pass, to, replyTo, subject, text, html }) {
   const nodemailer = require("nodemailer");
-  const user = process.env.GMAIL_USER || DEFAULT_TO_EMAIL;
-  const pass = process.env.GMAIL_APP_PASSWORD;
+  const safeUser = sanitizeHeader(user, 200);
+  const safeTo = sanitizeHeader(to, 200);
+  const safeReplyTo = sanitizeHeader(replyTo, 200);
 
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
     secure: true,
-    auth: { user, pass },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
+    auth: { user: safeUser, pass },
   });
 
   const info = await transporter.sendMail({
-    from: `"Muxu 網站整合需求表單" <${user}>`,
-    to,
-    replyTo: sanitizeHeader(replyTo, 200),
+    from: { name: "Muxu 網站整合需求表單", address: safeUser },
+    to: safeTo,
+    replyTo: safeReplyTo || undefined,
     subject,
     text,
     html,
@@ -179,10 +223,17 @@ async function sendViaGmailSmtp({ to, replyTo, subject, text, html }) {
   return { provider: "gmail-smtp", id: info.messageId || null };
 }
 
-async function sendViaResend({ to, replyTo, subject, text, html }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from =
-    process.env.RESEND_FROM_EMAIL || "Muxu Website <onboarding@resend.dev>";
+async function sendViaResend({ apiKey, from, to, replyTo, subject, text, html }) {
+  const safeTo = sanitizeHeader(to, 200);
+  const safeReplyTo = sanitizeHeader(replyTo, 200);
+  const payload = {
+    from: sanitizeHeader(from, 200),
+    to: [safeTo],
+    subject,
+    text,
+    html,
+  };
+  if (safeReplyTo) payload.reply_to = safeReplyTo;
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -190,20 +241,17 @@ async function sendViaResend({ to, replyTo, subject, text, html }) {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: sanitizeHeader(replyTo, 200),
-      subject,
-      text,
-      html,
-    }),
+    body: JSON.stringify(payload),
+    signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout
+      ? AbortSignal.timeout(10000)
+      : undefined,
   });
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const errMessage = data?.message || `Resend HTTP ${response.status}`;
-    throw new Error(errMessage);
+    const err = new Error(data?.message || `Resend HTTP ${response.status}`);
+    err.status = response.status;
+    throw err;
   }
 
   return { provider: "resend", id: data?.id || null };
@@ -263,42 +311,70 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: "請至少勾選一項服務需求。" });
   }
 
-  const hasGmailSmtp = Boolean(process.env.GMAIL_APP_PASSWORD);
-  const hasResend = Boolean(process.env.RESEND_API_KEY);
+  const gmailUser = cleanEnvValue(process.env.GMAIL_USER) || DEFAULT_TO_EMAIL;
+  const gmailPass = cleanEnvValue(process.env.GMAIL_APP_PASSWORD, { stripSpaces: true });
+  const resendApiKey = cleanEnvValue(process.env.RESEND_API_KEY, { stripSpaces: true });
+  const resendFrom =
+    cleanEnvValue(process.env.RESEND_FROM_EMAIL) || "Muxu Website <onboarding@resend.dev>";
 
-  if (!hasGmailSmtp && !hasResend) {
+  const providers = [];
+  if (gmailPass) {
+    providers.push({
+      name: "gmail-smtp",
+      send: (mail) => sendViaGmailSmtp({ user: gmailUser, pass: gmailPass, ...mail }),
+    });
+  }
+  if (resendApiKey) {
+    providers.push({
+      name: "resend",
+      send: (mail) => sendViaResend({ apiKey: resendApiKey, from: resendFrom, ...mail }),
+    });
+  }
+
+  if (providers.length === 0) {
     return res.status(500).json({
       ok: false,
+      code: "MISSING_ENV",
       error: "寄信服務尚未設定（請於 Vercel 環境變數新增 GMAIL_APP_PASSWORD 或 RESEND_API_KEY）。",
     });
   }
 
-  const to = sanitizeText(process.env.INQUIRY_TO_EMAIL || DEFAULT_TO_EMAIL, 200);
+  const rawTo = cleanEnvValue(process.env.INQUIRY_TO_EMAIL) || DEFAULT_TO_EMAIL;
+  const to = EMAIL_REGEX.test(rawTo) ? rawTo : DEFAULT_TO_EMAIL;
   const emailContent = buildEmailContent(payload);
+  const errorCodes = [];
 
-  try {
-    const result = hasGmailSmtp
-      ? await sendViaGmailSmtp({
-          to,
-          replyTo: payload.clientEmail,
-          ...emailContent,
-        })
-      : await sendViaResend({
-          to,
-          replyTo: payload.clientEmail,
-          ...emailContent,
-        });
+  for (const provider of providers) {
+    try {
+      const result = await provider.send({
+        to,
+        replyTo: payload.clientEmail,
+        ...emailContent,
+      });
 
-    return res.status(200).json({
-      ok: true,
-      provider: result.provider,
-      messageId: result.id,
-    });
-  } catch (err) {
-    console.error("[/api/inquiry] send failed:", err?.message || err);
-    return res.status(502).json({
-      ok: false,
-      error: "信件發送失敗，請稍後再試或改以 IG 私訊 @muxu.tw 聯繫。",
-    });
+      return res.status(200).json({
+        ok: true,
+        provider: result.provider,
+        messageId: result.id,
+      });
+    } catch (err) {
+      const code = classifySendError(provider.name, err);
+      errorCodes.push(code);
+      console.error("[/api/inquiry] send failed:", {
+        provider: provider.name,
+        code,
+        status: err?.status || null,
+        responseCode: err?.responseCode || null,
+        command: err?.command || null,
+        message: err?.message || String(err),
+      });
+    }
   }
+
+  const codeLabel = errorCodes.join(", ");
+  return res.status(502).json({
+    ok: false,
+    code: codeLabel,
+    error: `信件發送失敗，請稍後再試或改以 IG 私訊 @muxu.tw 聯繫。（代碼：${codeLabel}）`,
+  });
 };
