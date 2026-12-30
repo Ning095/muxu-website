@@ -94,7 +94,7 @@ const I18N = {
     btnAdd: "+ 加入需求清單", btnAdded: "✓ 已加入需求清單",
     catDesign: "設計", catPrint: "印刷",
     formTitle: "客戶整體需求表單與場勘預約",
-    formSub: "填寫基本資訊與需求項目，我們將為您提供快速報價試算與線下場勘諮詢安排。",
+    formSub: "填寫基本資訊與需求項目後，系統將自動寄送至官方信箱 muxu.studio13@gmail.com，為您安排報價試算與線下場勘諮詢。",
     pickedLabel: "已從上方選單加入的設計／印刷項目",
     pickedEmpty: "尚未點選特定設計或印刷項目，您可於上方點擊卡片或直接於下方勾選需求。",
     lblName: "聯絡人姓名 / 稱呼", phName: "例如：林小姐 / 應援站主辦",
@@ -123,11 +123,14 @@ const I18N = {
     optSlot1: "平日下午（13:00–17:00）", optSlot2: "平日晚間（18:00–20:30）", optSlot3: "假日時段（另行協調）",
     lblNotes: "活動內容說明與其他需求備註",
     phNotes: "簡述您的展覽主題、統編需求、預計印製數量或飲品外燴需求...",
-    btnSubmit: "送出整合需求表單", btnReset: "清除重填",
-    resTitle: "✓ 已建立您的 Muxu 整合需求摘要",
+    btnSubmit: "送出整合需求表單", btnSending: "正在自動寄送…", btnReset: "清除重填",
+    resTitle: "✓ 已自動寄送至 Muxu 官方信箱",
+    resSentDesc: "您的需求單已送達 muxu.studio13@gmail.com，我們將儘快透過 Email 或社群與您聯繫報價與場勘時間。",
     resBundle: "符合「設計 × 印刷 × 場地」三合一組合優惠",
-    btnCopy: "複製需求摘要", btnCopied: "✓ 已複製到剪貼簿",
-    btnSendIg: "前往 @muxu.tw IG 私訊傳送 ↗",
+    btnSendIg: "前往 @muxu.tw IG 私訊（備用） ↗",
+    errSendTitle: "表單送出失敗",
+    errSendFallback: "信件暫時無法自動寄出，請稍後再試，或直接點擊下方按鈕前往 @muxu.tw IG 私訊聯繫。",
+    errNetwork: "網路連線異常，請確認連線後再試一次，或改以 @muxu.tw IG 私訊聯繫。",
     footerAddr: "臺北市信義區和平東路三段391巷13號 1F / B1（近捷運麟光站）",
     backToTop: "回到頂端 ↑",
     alertService: "請至少勾選一項「服務需求選擇」。",
@@ -222,7 +225,7 @@ const I18N = {
     btnAdd: "+ Add to Inquiry", btnAdded: "✓ Added",
     catDesign: "Design", catPrint: "Print",
     formTitle: "Integrated Inquiry & Site Visit Booking",
-    formSub: "Submit your project details for a fast quote and optional in-person site visit.",
+    formSub: "Fill out your details and we will automatically send your inquiry to muxu.studio13@gmail.com for a fast quote and site visit scheduling.",
     pickedLabel: "Selected Design & Printing Items",
     pickedEmpty: "No specific items selected yet. Click cards above or check services below.",
     lblName: "Contact Name", phName: "e.g., Alex / Event Organizer",
@@ -251,11 +254,14 @@ const I18N = {
     optSlot1: "Weekday Afternoon (13:00–17:00)", optSlot2: "Weekday Evening (18:00–20:30)", optSlot3: "Weekend (By arrangement)",
     lblNotes: "Event Details & Notes",
     phNotes: "Share your theme, Tax ID needs, print quantities, or catering preferences...",
-    btnSubmit: "Generate Inquiry Summary", btnReset: "Reset Form",
-    resTitle: "✓ Your Muxu Inquiry Summary is Ready",
+    btnSubmit: "Send Inquiry", btnSending: "Sending…", btnReset: "Reset Form",
+    resTitle: "✓ Sent to Muxu Official Email",
+    resSentDesc: "Your inquiry has been delivered to muxu.studio13@gmail.com. We will follow up shortly via email or social media.",
     resBundle: "Eligible for 3-in-1 Bundle Discount",
-    btnCopy: "Copy Summary", btnCopied: "✓ Copied to Clipboard",
-    btnSendIg: "DM @muxu.tw on Instagram ↗",
+    btnSendIg: "DM @muxu.tw on Instagram (Backup) ↗",
+    errSendTitle: "Failed to Send Inquiry",
+    errSendFallback: "We could not send your inquiry right now. Please try again later or DM @muxu.tw on Instagram.",
+    errNetwork: "Network error. Please check your connection and try again, or DM @muxu.tw on Instagram.",
     footerAddr: "1F & B1, No. 13, Ln. 391, Sec. 3, Heping E. Rd., Xinyi Dist., Taipei",
     backToTop: "Back to Top ↑",
     alertService: "Please select at least one service.",
@@ -350,7 +356,7 @@ const I18N = {
     btnAdd: "+ 문의 목록에 추가", btnAdded: "✓ 추가됨",
     catDesign: "디자인", catPrint: "인쇄",
     formTitle: "통합 수요 양식 및 오프라인 답사 예약",
-    formSub: "기본 정보와 원하시는 서비스를 작성해 주시면 빠른 견적과 현장 답사 일정을 안내해 드립니다.",
+    formSub: "기본 정보와 원하시는 서비스를 작성해 주시면 공식 이메일(muxu.studio13@gmail.com)로 자동 발송되어 빠른 견적과 현장 답사 일정을 안내해 드립니다.",
     pickedLabel: "위에서 선택한 디자인 / 인쇄 항목",
     pickedEmpty: "아직 선택된 세부 항목이 없습니다. 위 카드를 클릭하거나 아래 서비스를 체크해 주세요.",
     lblName: "성함 / 주최자명", phName: "예: 김OO / 생카 총대",
@@ -379,11 +385,14 @@ const I18N = {
     optSlot1: "평일 오후 (13:00–17:00)", optSlot2: "평일 저녁 (18:00–20:30)", optSlot3: "주말 (별도 협의)",
     lblNotes: "행사 상세 내용 및 기타 요청사항",
     phNotes: "전시 주제, 세금계산서 필요 여부, 예상 인쇄 수량 등을 적어주세요...",
-    btnSubmit: "통합 문의 요약 생성", btnReset: "초기화",
-    resTitle: "✓ Muxu 통합 문의 요약서가 생성되었습니다",
+    btnSubmit: "통합 문의 보내기", btnSending: "전송 중…", btnReset: "초기화",
+    resTitle: "✓ Muxu 공식 이메일로 자동 발송되었습니다",
+    resSentDesc: "문의 내용이 muxu.studio13@gmail.com으로 정상 전달되었습니다. 확인 후 이메일 또는 SNS로 빠르게 연락드리겠습니다.",
     resBundle: "「디자인 × 인쇄 × 대관」 3-in-1 패키지 할인 대상",
-    btnCopy: "요약 내용 복사", btnCopied: "✓ 클립보드에 복사됨",
-    btnSendIg: "@muxu.tw 인스타그램 DM 보내기 ↗",
+    btnSendIg: "@muxu.tw 인스타그램 DM 보내기 (예비) ↗",
+    errSendTitle: "문의 전송 실패",
+    errSendFallback: "현재 자동 이메일 발송에 실패했습니다. 잠시 후 다시 시도하거나 @muxu.tw 인스타그램 DM으로 문의해 주세요.",
+    errNetwork: "네트워크 오류가 발생했습니다. 연결 상태를 확인 후 다시 시도하거나 @muxu.tw 인스타그램 DM으로 문의해 주세요.",
     footerAddr: "타이베이시 신이구 허핑동로 3단 391항 13호 1F / B1 (린광역 인근)",
     backToTop: "맨 위로 ↑",
     alertService: "「필요 서비스 선택」에서 최소 1개 이상 선택해 주세요.",
@@ -478,7 +487,7 @@ const I18N = {
     btnAdd: "+ リストに追加", btnAdded: "✓ 追加済み",
     catDesign: "デザイン", catPrint: "印刷",
     formTitle: "統合お問い合わせ・内見予約フォーム",
-    formSub: "必要事項をご記入いただくと、お見積り案内と現地内見の日程調整を行います。",
+    formSub: "必要事項をご記入いただくと、公式メール（muxu.studio13@gmail.com）へ自動送信され、お見積り案内と現地内見の日程調整を行います。",
     pickedLabel: "上から選択したデザイン・印刷項目",
     pickedEmpty: "まだ項目が選択されていません。上のカードをクリックするか、下のサービスを選択してください。",
     lblName: "お名前 / 主催者名", phName: "例：佐藤 / イベント主催",
@@ -507,11 +516,14 @@ const I18N = {
     optSlot1: "平日午後（13:00–17:00）", optSlot2: "平日夜間（18:00–20:30）", optSlot3: "土日祝（別途調整）",
     lblNotes: "イベント詳細・その他ご要望",
     phNotes: "テーマ、統一番号の有無、印刷予定枚数、ケータリングのご希望等をお知らせください...",
-    btnSubmit: "お問い合わせ内容を作成する", btnReset: "リセット",
-    resTitle: "✓ Muxu お問い合わせ要約を作成しました",
+    btnSubmit: "お問い合わせを送信する", btnSending: "送信中…", btnReset: "リセット",
+    resTitle: "✓ Muxu 公式メールへ自動送信しました",
+    resSentDesc: "お問い合わせ内容は muxu.studio13@gmail.com へ届きました。確認後、メールまたはSNSにてご連絡いたします。",
     resBundle: "「デザイン × 印刷 × 会場」3点セット割引対象",
-    btnCopy: "内容をコピー", btnCopied: "✓ コピーしました",
-    btnSendIg: "@muxu.tw Instagram DMで送る ↗",
+    btnSendIg: "@muxu.tw Instagram DMで送る（予備） ↗",
+    errSendTitle: "送信に失敗しました",
+    errSendFallback: "現在メールを自動送信できません。時間をおいて再試行いただくか、@muxu.tw Instagram DMよりご連絡ください。",
+    errNetwork: "通信エラーが発生しました。接続をご確認のうえ再試行いただくか、@muxu.tw Instagram DMよりご連絡ください。",
     footerAddr: "台北市信義区和平東路三段391巷13号 1F・B1（MRT麟光駅近く）",
     backToTop: "トップへ戻る ↑",
     alertService: "「ご希望サービス」を1つ以上選択してください。",
@@ -635,6 +647,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dict[key] !== undefined) {
         if (key === "heroTitle") {
           el.innerHTML = dict[key];
+        } else if (key === "btnSubmit" && el.disabled && dict.btnSending) {
+          el.textContent = dict.btnSending;
         } else {
           el.textContent = dict[key];
         }
@@ -654,21 +668,46 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
-  // Form Submission
+  // Form Submission (POST /api/inquiry -> muxu.studio13@gmail.com)
   const form = document.getElementById("muxu-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const formError = document.getElementById("form-error");
+  const formErrorMsg = document.getElementById("form-error-msg");
   const resultPanel = document.getElementById("result-panel");
   const resultText = document.getElementById("result-text");
   const bundleBadge = document.getElementById("bundle-badge");
-  const copyBtn = document.getElementById("copy-btn");
   const resetBtn = document.getElementById("reset-btn");
 
-  form.addEventListener("submit", (e) => {
+  let isSubmitting = false;
+
+  function showFormError(message) {
+    formErrorMsg.textContent = message;
+    formError.classList.remove("hidden");
+    formError.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function hideFormError() {
+    formError.classList.add("hidden");
+    formErrorMsg.textContent = "";
+  }
+
+  function clearSelectedItems() {
+    selectedIds.clear();
+    updateCardButtons();
+    renderSelectedSummary();
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const dict = I18N[currentLang];
+    hideFormError();
+    resultPanel.classList.add("hidden");
 
     const checkedEls = Array.from(document.querySelectorAll('input[name="services"]:checked'));
     if (checkedEls.length === 0) {
-      alert(dict.alertService);
+      showFormError(dict.alertService);
       return;
     }
 
@@ -684,19 +723,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const name = document.getElementById("client-name").value.trim();
     const email = document.getElementById("client-email").value.trim();
-    const social = document.getElementById("client-social").value.trim() || dict.sumNone;
+    const rawSocial = document.getElementById("client-social").value.trim();
+    const social = rawSocial || dict.sumNone;
     const typeSelect = document.getElementById("event-type");
     const eventType = typeSelect.options[typeSelect.selectedIndex].textContent;
-    const eventDate = document.getElementById("event-date").value || dict.sumUnset;
+    const rawEventDate = document.getElementById("event-date").value;
+    const eventDate = rawEventDate || dict.sumUnset;
     const guestSelect = document.getElementById("guest-count");
     const guestCount = guestSelect.options[guestSelect.selectedIndex].textContent;
     const visitSelect = document.getElementById("visit-need");
     const visitVal = visitSelect.value;
     const visitText = visitSelect.options[visitSelect.selectedIndex].textContent;
-    const visitDate = document.getElementById("visit-date").value || dict.sumUnset;
+    const rawVisitDate = document.getElementById("visit-date").value;
+    const visitDate = rawVisitDate || dict.sumUnset;
     const slotSelect = document.getElementById("visit-slot");
     const visitSlot = slotSelect.options[slotSelect.selectedIndex].textContent;
-    const notes = document.getElementById("event-notes").value.trim() || dict.sumNone;
+    const rawNotes = document.getElementById("event-notes").value.trim();
+    const notes = rawNotes || dict.sumNone;
+    const website = (document.getElementById("website")?.value || "").trim();
 
     const pickedList = Array.from(selectedIds.entries()).map(([id, cat]) => {
       const catLabel = cat === "design" ? dict.catDesign : dict.catPrint;
@@ -708,7 +752,6 @@ document.addEventListener("DOMContentLoaded", () => {
       hasVenue &&
       checkedValues.includes("design") &&
       checkedValues.includes("printing");
-    bundleBadge.classList.toggle("hidden", !isBundle);
 
     const summaryLines = [
       dict.sumHeader,
@@ -722,29 +765,65 @@ document.addEventListener("DOMContentLoaded", () => {
       `${dict.sumVisit}: ${visitText}${visitVal === "yes" ? ` (${visitDate} ${visitSlot})` : ""}`,
       `${dict.sumNotes}: ${notes}`,
     ];
+    const summaryText = summaryLines.join("\n");
 
-    resultText.textContent = summaryLines.join("\n");
-    resultPanel.classList.remove("hidden");
-    resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
+    const payload = {
+      clientName: name,
+      clientEmail: email,
+      clientSocial: rawSocial,
+      eventType,
+      eventDate: rawEventDate,
+      guestCount,
+      services: checkedLabels,
+      selectedItems: pickedList,
+      bundleEligible: isBundle,
+      visitNeed: visitText,
+      visitDate: visitVal === "yes" ? rawVisitDate : "",
+      visitSlot: visitVal === "yes" ? visitSlot : "",
+      eventNotes: rawNotes,
+      lang: currentLang,
+      summaryText,
+      website,
+    };
 
-  copyBtn.addEventListener("click", async () => {
-    const dict = I18N[currentLang];
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = dict.btnSending;
+
     try {
-      await navigator.clipboard.writeText(resultText.textContent);
-      copyBtn.textContent = dict.btnCopied;
-      setTimeout(() => {
-        copyBtn.textContent = I18N[currentLang].btnCopy;
-      }, 2000);
+      const response = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        showFormError(data.error || dict.errSendFallback);
+        return;
+      }
+
+      bundleBadge.classList.toggle("hidden", !isBundle);
+      resultText.textContent = summaryText;
+      resultPanel.classList.remove("hidden");
+      form.reset();
+      clearSelectedItems();
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch {
-      alert("Copy failed — please select and copy manually.");
+      showFormError(dict.errNetwork);
+    } finally {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = I18N[currentLang].btnSubmit;
     }
   });
 
   resetBtn.addEventListener("click", () => {
-    selectedIds.clear();
-    updateCardButtons();
-    renderSelectedSummary();
+    clearSelectedItems();
+    hideFormError();
     resultPanel.classList.add("hidden");
   });
 
