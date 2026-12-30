@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muxu 沐序工作室｜場地空間 × 平面設計 × 印刷整合服務</title>
+  <link rel="icon" type="image/png" href="assets/muxu-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,13 +12,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Muxu 沐序工作室首頁">
-        <svg class="brand-logo" viewBox="0 0 100 84" width="36" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 12C8 5.37 13.37 0 20 0C26.63 0 32 5.37 32 12V34C32 37.3 34.7 40 38 40C41.3 40 44 37.3 44 34V12C44 5.37 49.37 0 56 0C62.63 0 68 5.37 68 12V34C68 37.3 70.7 40 74 40C77.3 40 80 37.3 80 34V12C80 5.37 85.37 0 92 0C96.4 0 100 3.6 100 8V58C100 72.36 88.36 84 74 84H34C19.64 84 8 72.36 8 58V12Z" fill="#111111"/>
-          <ellipse cx="42" cy="56" rx="9" ry="15" fill="#FFFFFF"/>
-          <ellipse cx="64" cy="56" rx="9" ry="15" fill="#FFFFFF"/>
-          <ellipse cx="42" cy="56" rx="5" ry="10" fill="#111111"/>
-          <ellipse cx="64" cy="56" rx="5" ry="10" fill="#111111"/>
-        </svg>
+        <img src="assets/muxu-logo.png" alt="muxu® 商標" class="brand-logo-img" />
         <div class="brand-text">
           <span class="brand-en">muxu<sup>®</sup></span>
           <span class="brand-zh" data-i18n="brandSub">沐序工作室</span>
@@ -38,6 +33,7 @@
 
       <nav class="nav-links" id="nav-menu" aria-label="主導覽">
         <a href="#space" data-i18n="navSpace">場地空間</a>
+        <a href="#pricing" data-i18n="navPrice">租借價格</a>
         <a href="#equipment" data-i18n="navEquip">清單與平面圖</a>
         <a href="#design" data-i18n="navDesign">設計項目</a>
         <a href="#printing" data-i18n="navPrint">印刷商品</a>
@@ -61,11 +57,14 @@
         </p>
         <div class="hero-actions">
           <a href="#inquiry" class="btn btn-primary" data-i18n="heroBtn1">填寫整合需求與場勘預約</a>
-          <a href="#space" class="btn btn-outline" data-i18n="heroBtn2">瀏覽場地與設備清單</a>
+          <a href="#pricing" class="btn btn-outline" data-i18n="heroBtn2">查看場租價格與平面圖</a>
         </div>
       </div>
 
       <div class="hero-card">
+        <div class="hero-logo-banner">
+          <img src="assets/muxu-logo.png" alt="muxu®" class="hero-logo-img" />
+        </div>
         <div class="hero-stat-grid">
           <div class="stat-item">
             <span class="stat-num">1F + B1</span>
@@ -80,8 +79,8 @@
             <span class="stat-label" data-i18n="stat3">設計・印刷・場租統合</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num" data-i18n="stat4Num">4 分鐘</span>
-            <span class="stat-label" data-i18n="stat4">捷運麟光站步行距離</span>
+            <span class="stat-num" data-i18n="stat4Num">10:00–20:00</span>
+            <span class="stat-label" data-i18n="stat4">每日租借使用時段</span>
           </div>
         </div>
         <div class="hero-note">
@@ -92,13 +91,13 @@
     </div>
   </section>
 
-  <!-- 場地空間介紹 -->
+  <!-- 01 場地空間介紹 -->
   <section id="space" class="section section-alt">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">01 / SPACE OVERVIEW</span>
         <h2 data-i18n="spaceTitle">場地空間介紹</h2>
-        <p data-i18n="spaceSub">適合偶像生日應援（生咖）、個人作品展、小型市集、講座工作坊與品牌快閃聚會。</p>
+        <p data-i18n="spaceSub">適合展覽活動、偶像生日應援（生咖）、市集、個人作品展與品牌快閃聚會。</p>
       </div>
 
       <div class="info-cards">
@@ -107,7 +106,7 @@
           <ul class="clean-list">
             <li><strong data-i18n="addrLabel">地址：</strong><span data-i18n="addrVal">臺北市信義區和平東路三段391巷13號 1F 與 B1</span></li>
             <li><strong data-i18n="mrtLabel">交通：</strong><span data-i18n="mrtVal">捷運文湖線「麟光站」步行約 4 分鐘</span></li>
-            <li><strong data-i18n="capLabel">容納人數：</strong><span data-i18n="capVal">約 20–40 人（可依展演與動線彈性調整）</span></li>
+            <li><strong data-i18n="capLabel">容納人數：</strong><span data-i18n="capVal">約 20–40 人（包含地上一樓與地下室一樓）</span></li>
             <li><strong data-i18n="igLabel">現場照片與最新檔期：</strong><span data-i18n="igPrefix">請參閱官方 Instagram 主頁</span> <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener">@muxu.tw ↗</a></li>
           </ul>
         </article>
@@ -115,8 +114,8 @@
         <article class="card">
           <h3 data-i18n="spaceC2Title">雙層空間機能分區</h3>
           <ul class="clean-list">
-            <li><strong data-i18n="f1ZoneLabel">1F 展演與對外展示區：</strong><span data-i18n="f1ZoneDesc">具備採光落地窗（可另洽詢客製窗貼）、20 組畫軌吊繩展示牆、投影機與復古電視設備，適合主視覺打卡與作品陳列。</span></li>
-            <li><strong data-i18n="b1ZoneLabel">B1 交流與工作坊區：</strong><span data-i18n="b1ZoneDesc">配置折疊桌椅組、懶人沙發與坐墊，搭配白板磁鐵牆與藍牙音響，適合座談分享、應援物整理或休憩交流。</span></li>
+            <li><strong data-i18n="f1ZoneLabel">1F 展演空間：</strong><span data-i18n="f1ZoneDesc">備有兩面約 200cm 落地窗（可另洽廣告窗貼）、畫軌吊繩區、層架、投影設備與復古電視，後方空間及廁所僅供租借者使用。</span></li>
+            <li><strong data-i18n="b1ZoneLabel">B1 多功能空間：</strong><span data-i18n="b1ZoneDesc">包含多功能區與落塵區（需脫鞋入內），配置懶人沙發、坐墊、白板與藍芽音響，適合交流、工作坊或備品整理。</span></li>
           </ul>
         </article>
 
@@ -131,108 +130,137 @@
     </div>
   </section>
 
-  <!-- 租借清單與平面圖 -->
-  <section id="equipment" class="section">
+  <!-- 02 場地租借價格 -->
+  <section id="pricing" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">02 / INVENTORY &amp; FLOOR PLAN</span>
-        <h2 data-i18n="equipTitle">場地租借清單與平面圖</h2>
-        <p data-i18n="equipSub">完整附帶硬體設備與基礎佈置工具（資料同步自 @muxu.tw 社群主頁公告）。</p>
+        <span class="section-tag">02 / VENUE PRICING</span>
+        <h2 data-i18n="priceTitle">場地租借價格（展覽活動 / 偶像應援 / 市集）</h2>
+        <p data-i18n="priceSub">租借空間皆包含地上一樓（1F）與地下室一樓（B1）完整使用權。</p>
       </div>
 
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-floor="1f" role="tab" aria-selected="true" data-i18n="tab1f">1F 展演空間（清單與平面圖）</button>
-        <button class="tab-btn" data-floor="b1" role="tab" aria-selected="false" data-i18n="tabB1">B1 互動空間（清單與平面圖）</button>
-      </div>
-
-      <div class="floor-panel active" id="panel-1f">
-        <div class="floor-grid">
-          <div class="card">
-            <h3 data-i18n="f1ListTitle">1F 設備與佈置工具清單</h3>
-            <div class="equip-tags">
-              <span data-i18n="eq1">折疊桌 × 5</span>
-              <span data-i18n="eq2">圓椅 × 20</span>
-              <span data-i18n="eq3">折疊椅 × 2</span>
-              <span data-i18n="eq4">投影機 × 1</span>
-              <span data-i18n="eq5">藍牙音響 × 1</span>
-              <span data-i18n="eq6">復古電視機（含攝影機）× 1</span>
-              <span data-i18n="eq7">畫軌吊繩 × 20 組</span>
-              <span data-i18n="eq8">剪刀 / 紙膠帶</span>
-              <span data-i18n="eq9">白色萬用黏土</span>
-              <span data-i18n="eq10">延長線數條</span>
-              <span class="tag-highlight" data-i18n="eq11">落地窗（可另洽客製窗貼）</span>
-            </div>
-            <p class="muted-note">
-              <span data-i18n="f1Note">※ 實際現場細節、最新價目表與租借規範，可點擊前往</span>
-              <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener">@muxu.tw IG</a>
-            </p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-info">
+            <h3 data-i18n="priceWeekdayTitle">週一至週四</h3>
+            <p class="price-time" data-i18n="priceTime">使用時間（含進 / 撤場）10:00 - 20:00</p>
           </div>
+          <div class="price-amount">NTD 7,000</div>
+        </div>
 
-          <div class="card floorplan-card">
-            <h3 data-i18n="f1PlanTitle">1F 空間配置示意平面圖</h3>
-            <svg viewBox="0 0 420 260" class="floorplan-svg" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="10" width="400" height="240" rx="6" fill="#F8F8F6" stroke="#222" stroke-width="2"/>
-              <rect x="30" y="6" width="170" height="8" fill="#555"/>
-              <text x="115" y="28" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111" data-i18n="svgWin">落地窗（可客製窗貼）</text>
-              <rect x="260" y="6" width="80" height="8" fill="#FFFFFF" stroke="#111" stroke-width="1.5"/>
-              <text x="300" y="28" text-anchor="middle" font-size="10.5" fill="#333" data-i18n="svgEnt">1F 入口</text>
-              <line x1="16" y1="50" x2="16" y2="210" stroke="#111" stroke-width="4" stroke-dasharray="6 4"/>
-              <text x="26" y="135" font-size="10" fill="#111" transform="rotate(-90 26 135)" text-anchor="middle" data-i18n="svgRail">畫軌吊繩展示牆（20組）</text>
-              <rect x="90" y="75" width="140" height="90" rx="4" fill="#EAEAE6" stroke="#777" stroke-dasharray="4 3"/>
-              <text x="160" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" data-i18n="svgMainZone">彈性展演 / 市集桌椅區</text>
-              <text x="160" y="133" text-anchor="middle" font-size="9.5" fill="#555" data-i18n="svgMainSub">折疊桌×5 · 圓椅×20 · 折疊椅×2</text>
-              <rect x="275" y="65" width="115" height="45" rx="4" fill="#E2E2DE" stroke="#444"/>
-              <text x="332" y="92" text-anchor="middle" font-size="10" fill="#111" data-i18n="svgProj">投影機 &amp; 音響區</text>
-              <rect x="275" y="125" width="115" height="45" rx="4" fill="#E2E2DE" stroke="#444"/>
-              <text x="332" y="152" text-anchor="middle" font-size="10" fill="#111" data-i18n="svgTv">復古電視 &amp; 攝影機</text>
-              <rect x="300" y="195" width="95" height="42" rx="3" fill="#D8D8D4" stroke="#333"/>
-              <text x="347" y="220" text-anchor="middle" font-size="10" font-weight="bold" fill="#111" data-i18n="svgToB1">往 B1 樓梯 ↓</text>
-            </svg>
+        <div class="price-card price-card-dark">
+          <div class="price-info">
+            <h3 data-i18n="priceWeekendTitle">週五及例假日</h3>
+            <p class="price-time" data-i18n="priceTime">使用時間（含進 / 撤場）10:00 - 20:00</p>
           </div>
+          <div class="price-amount">NTD 8,500</div>
         </div>
       </div>
 
-      <div class="floor-panel" id="panel-b1">
-        <div class="floor-grid">
-          <div class="card">
-            <h3 data-i18n="b1ListTitle">B1 設備與佈置工具清單</h3>
+      <div class="card terms-card">
+        <h3 data-i18n="termsTitle">收費、押金與取消規範說明</h3>
+        <ul class="clean-list">
+          <li data-i18n="term1">以上價格不含稅，稅金為報價單總金額之 5%，如有統編需求請提前告知。</li>
+          <li data-i18n="term2">場地租借需另收押金 20%，撤場當日確認無損壞後將退還全數押金。</li>
+          <li data-i18n="term3">收費方式：確認預約給付「押金 20% + 費用 50%」，進場前七日給付「尾款 50%」。</li>
+          <li data-i18n="term4">取消規定：租借前三個月（含）以上無故取消預定，將退還押金 20%，並沒收已給付之費用 25%；租借前三個月（含）內無故取消預定，僅退還押金 20%，並沒收已給付之費用 50%。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 空間平面圖與租借工具清單 -->
+  <section id="equipment" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">03 / FLOOR PLAN &amp; INVENTORY</span>
+        <h2 data-i18n="equipTitle">空間平面圖與租借工具清單</h2>
+        <p data-i18n="equipSub">現場附帶完整硬體設備、扭蛋機、佈置工具與清潔備品（另有可佈置擺設）。</p>
+      </div>
+
+      <div class="floor-grid-official">
+        <!-- 官方場地平面圖 -->
+        <div class="card floorplan-card">
+          <div class="card-head-row">
+            <h3 data-i18n="fpOfficialTitle">場地平面圖（1F + B1）</h3>
+            <span class="fp-badge" data-i18n="fpUnit">單位：cm（以現場為準）</span>
+          </div>
+          <div class="fp-image-wrap">
+            <img src="assets/floorplan.png" alt="Muxu 1F 與 B1 場地平面圖" class="fp-image" />
+          </div>
+          <ul class="clean-list fp-notes">
+            <li data-i18n="fpNote1">落地窗提供兩面（約 200cm）可做廣告窗貼，如有需要請另洽詢。</li>
+            <li data-i18n="fpNote2">牆面黏貼僅接受「紙膠帶、美紋紙膠、白色萬用黏土」。</li>
+            <li data-i18n="fpNote3">後方空間及廁所僅供租借場地者使用；地下一樓多功能空間需脫鞋再入內。</li>
+          </ul>
+        </div>
+
+        <!-- 完整租借工具清單 -->
+        <div class="card inventory-card">
+          <h3 data-i18n="invTitle">租借工具清單（另有可佈置擺設）</h3>
+
+          <div class="inv-group">
+            <h4 data-i18n="invCat1">家具、視聽與空間設備</h4>
             <div class="equip-tags">
-              <span data-i18n="bq1">折疊桌椅一組</span>
-              <span data-i18n="bq2">懶人沙發 × 2</span>
-              <span data-i18n="bq3">坐墊 × 4</span>
-              <span data-i18n="bq4">藍牙音響 × 1</span>
-              <span data-i18n="bq5">白板筆數支</span>
-              <span data-i18n="bq6">磁鐵數個</span>
+              <span data-i18n="eq_table">折疊桌 × 5 張</span>
+              <span data-i18n="eq_blackcloth">黑桌布 × 5 張</span>
+              <span data-i18n="eq_whitecloth">白桌布 × 5 張</span>
+              <span data-i18n="eq_foldchair">折疊椅 × 4 張</span>
+              <span data-i18n="eq_roundchair">白色圓椅 × 20 張</span>
+              <span data-i18n="eq_stand">白色展台 × 3 個（1 個用作扭蛋回收桶）</span>
+              <span data-i18n="eq_sofa">懶人沙發 × 4 個（B1）</span>
+              <span data-i18n="eq_cushion">坐墊 × 20 個（B1）</span>
+              <span data-i18n="eq_fan">電風扇 × 2 台 / 水冷扇 × 1 台</span>
+              <span data-i18n="eq_proj">投影設備 × 2 組（含遙控器）</span>
+              <span data-i18n="eq_speaker">藍芽音響 × 2 台（一組充電線）</span>
+              <span data-i18n="eq_tv">復古電視機（含攝影機）</span>
+              <span data-i18n="eq_light1">軌道燈（長筒）× 11 個</span>
+              <span data-i18n="eq_light2">軌道燈（圓形）× 18 個</span>
+              <span data-i18n="eq_rail">畫軌吊繩 × 20 組</span>
+              <span data-i18n="eq_board">白板 × 1 個（含筆、板擦、磁鐵）</span>
             </div>
-            <p class="muted-note" data-i18n="b1Note">※ B1 適合作為小型講座、粉絲交流休憩區、工作坊或備品整理空間，與 1F 動線串聯。</p>
           </div>
 
-          <div class="card floorplan-card">
-            <h3 data-i18n="b1PlanTitle">B1 空間配置示意平面圖</h3>
-            <svg viewBox="0 0 420 260" class="floorplan-svg" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="10" width="400" height="240" rx="6" fill="#F8F8F6" stroke="#222" stroke-width="2"/>
-              <rect x="300" y="20" width="95" height="42" rx="3" fill="#D8D8D4" stroke="#333"/>
-              <text x="347" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#111" data-i18n="svgTo1F">往 1F 樓梯 ↑</text>
-              <rect x="40" y="50" width="160" height="100" rx="6" fill="#EAEAE6" stroke="#777" stroke-dasharray="4 3"/>
-              <text x="120" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#222" data-i18n="svgLounge">沙發與交流休憩區</text>
-              <text x="120" y="114" text-anchor="middle" font-size="9.5" fill="#555" data-i18n="svgLoungeSub">懶人沙發×2 · 坐墊×4</text>
-              <rect x="220" y="95" width="160" height="110" rx="4" fill="#E2E2DE" stroke="#444"/>
-              <text x="300" y="145" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111" data-i18n="svgWork">工作坊 / 桌椅區</text>
-              <text x="300" y="164" text-anchor="middle" font-size="9.5" fill="#555" data-i18n="svgWorkSub">折疊桌椅組 · 藍牙音響</text>
-              <line x1="40" y1="225" x2="200" y2="225" stroke="#111" stroke-width="3"/>
-              <text x="120" y="215" text-anchor="middle" font-size="10" fill="#111" data-i18n="svgBoard">白板筆 &amp; 磁鐵互動牆</text>
-            </svg>
+          <div class="inv-group">
+            <h4 data-i18n="invCat2">佈置工具與現場耗材</h4>
+            <div class="equip-tags">
+              <span data-i18n="eq_scissor">剪刀 × 1 把</span>
+              <span data-i18n="eq_knife">美工刀 × 2 支</span>
+              <span data-i18n="eq_cloth">抹布 × 1 條</span>
+              <span data-i18n="eq_bag">垃圾袋 × 1 個</span>
+              <span data-i18n="eq_ext">延長線 × 3 個</span>
+              <span data-i18n="eq_ac">冷氣遙控器 × 1 個</span>
+              <span data-i18n="eq_putty">白色萬用黏土（臨時不夠可使用）</span>
+              <span data-i18n="eq_gaffer">布膠 × 1 捲（臨時不夠可使用）</span>
+              <span data-i18n="eq_masking">美紋紙膠 × 1 捲（臨時不夠可使用）</span>
+            </div>
           </div>
+
+          <div class="inv-group">
+            <h4 data-i18n="invCat3">互動扭蛋機與清潔備品</h4>
+            <div class="equip-tags">
+              <span class="tag-highlight" data-i18n="eq_gacha">雙層扭蛋機 × 1 台</span>
+              <span data-i18n="eq_capsule">扭蛋殼 × 約 400 個</span>
+              <span data-i18n="eq_token">代幣 × 約 400 個</span>
+              <span data-i18n="eq_broom">掃把 × 1 組</span>
+              <span data-i18n="eq_spray">噴水瓶 × 1 個</span>
+              <span data-i18n="eq_scraper">塑膠刮刀 × 1 個</span>
+            </div>
+          </div>
+
+          <p class="muted-note" data-i18n="invFooterNote">
+            ※ 清單中工具與場地使用情況會於撤展後核對確認，無誤後全數退回押金；工具箱內亦附租借清單、平面圖及使用規範。
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 設計服務項目選單（灰色簡單圖示示意） -->
-  <section id="design" class="section section-alt">
+  <!-- 04 設計服務項目選單（灰色簡單圖示示意） -->
+  <section id="design" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">03 / DESIGN SERVICES</span>
+        <span class="section-tag">04 / DESIGN SERVICES</span>
         <h2 data-i18n="designTitle">設計服務項目選單</h2>
         <p data-i18n="designSub">點擊下方項目即可直接加入您的整合需求清單（以下為灰色極簡示意圖示）。</p>
       </div>
@@ -241,9 +269,9 @@
         <div class="item-card" data-category="design" data-id="d1">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="14" y="8" width="36" height="48" rx="3" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <rect x="20" y="15" width="24" height="18" rx="1.5" fill="#BDBDBD"/>
-              <line x1="20" y1="40" x2="44" y2="40" stroke="#666" stroke-width="2.5"/>
+              <rect x="14" y="8" width="36" height="48" rx="3" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <rect x="20" y="15" width="24" height="18" rx="1.5" fill="#B5B5B5"/>
+              <line x1="20" y1="40" x2="44" y2="40" stroke="#555" stroke-width="2.5"/>
               <line x1="20" y1="46" x2="36" y2="46" stroke="#888" stroke-width="2"/>
             </svg>
           </div>
@@ -255,9 +283,9 @@
         <div class="item-card" data-category="design" data-id="d2">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="8" y="16" width="48" height="32" rx="3" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <rect x="14" y="22" width="18" height="20" fill="#BDBDBD"/>
-              <line x1="38" y1="26" x2="50" y2="26" stroke="#666" stroke-width="2"/>
+              <rect x="8" y="16" width="48" height="32" rx="3" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <rect x="14" y="22" width="18" height="20" fill="#B5B5B5"/>
+              <line x1="38" y1="26" x2="50" y2="26" stroke="#555" stroke-width="2"/>
               <line x1="38" y1="32" x2="50" y2="32" stroke="#888" stroke-width="2"/>
               <line x1="38" y1="38" x2="46" y2="38" stroke="#888" stroke-width="2"/>
             </svg>
@@ -270,23 +298,23 @@
         <div class="item-card" data-category="design" data-id="d3">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="10" y="12" width="44" height="40" rx="2" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <line x1="32" y1="12" x2="32" y2="52" stroke="#999" stroke-width="1.5"/>
-              <circle cx="21" cy="30" r="6" fill="#BDBDBD"/>
-              <path d="M38 24H48M38 32H46M38 40H48" stroke="#666" stroke-width="2"/>
+              <rect x="10" y="12" width="44" height="40" rx="2" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <line x1="32" y1="12" x2="32" y2="52" stroke="#888" stroke-width="1.5"/>
+              <circle cx="21" cy="30" r="6" fill="#B5B5B5"/>
+              <path d="M38 24H48M38 32H46M38 40H48" stroke="#555" stroke-width="2"/>
             </svg>
           </div>
           <h3 data-i18n="d3Title">1F 落地窗貼客製設計</h3>
-          <p data-i18n="d3Desc">依 Muxu 1F 落地窗實際比例設計，打造門面打卡焦點。</p>
+          <p data-i18n="d3Desc">依 Muxu 1F 兩面約 200cm 落地窗比例設計，打造門面打卡焦點。</p>
           <button type="button" class="select-btn" data-i18n="btnAdd">+ 加入需求清單</button>
         </div>
 
         <div class="item-card" data-category="design" data-id="d4">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <path d="M20 18H44L40 52H24L20 18Z" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <rect x="21" y="28" width="22" height="12" fill="#BDBDBD" stroke="#666" stroke-width="1.5"/>
-              <path d="M18 18H46" stroke="#666" stroke-width="2.5"/>
+              <path d="M20 18H44L40 52H24L20 18Z" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <rect x="21" y="28" width="22" height="12" fill="#B5B5B5" stroke="#555" stroke-width="1.5"/>
+              <path d="M18 18H46" stroke="#555" stroke-width="2.5"/>
             </svg>
           </div>
           <h3 data-i18n="d4Title">飲品杯套／貼紙設計</h3>
@@ -297,9 +325,9 @@
         <div class="item-card" data-category="design" data-id="d5">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <circle cx="24" cy="26" r="10" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <rect x="30" y="28" width="22" height="24" rx="3" fill="#D4D4D4" stroke="#666" stroke-width="2"/>
-              <circle cx="41" cy="40" r="5" fill="#9E9E9E"/>
+              <circle cx="24" cy="26" r="10" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <rect x="30" y="28" width="22" height="24" rx="3" fill="#D4D4D4" stroke="#555" stroke-width="2"/>
+              <circle cx="41" cy="40" r="5" fill="#999"/>
             </svg>
           </div>
           <h3 data-i18n="d5Title">客製化周邊商品設計</h3>
@@ -310,10 +338,10 @@
         <div class="item-card" data-category="design" data-id="d6">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <path d="M12 14H31V50H12V14Z" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <path d="M33 14H52V50H33V14Z" fill="#D4D4D4" stroke="#666" stroke-width="2"/>
-              <line x1="17" y1="23" x2="26" y2="23" stroke="#666" stroke-width="2"/>
-              <line x1="38" y1="23" x2="47" y2="23" stroke="#666" stroke-width="2"/>
+              <path d="M12 14H31V50H12V14Z" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <path d="M33 14H52V50H33V14Z" fill="#D4D4D4" stroke="#555" stroke-width="2"/>
+              <line x1="17" y1="23" x2="26" y2="23" stroke="#555" stroke-width="2"/>
+              <line x1="38" y1="23" x2="47" y2="23" stroke="#555" stroke-width="2"/>
               <line x1="38" y1="30" x2="47" y2="30" stroke="#888" stroke-width="2"/>
             </svg>
           </div>
@@ -325,11 +353,11 @@
     </div>
   </section>
 
-  <!-- 印刷商品頁面（灰色簡單圖示示意） -->
-  <section id="printing" class="section">
+  <!-- 05 印刷商品頁面（灰色簡單圖示示意） -->
+  <section id="printing" class="section section-alt">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">04 / PRINTING PRODUCTS</span>
+        <span class="section-tag">05 / PRINTING PRODUCTS</span>
         <h2 data-i18n="printTitle">印刷商品項目</h2>
         <p data-i18n="printSub">設計完稿直接轉入印製並品檢，活動當日成品直達 Muxu 現場備妥（以下為灰色極簡示意圖示）。</p>
       </div>
@@ -338,10 +366,10 @@
         <div class="item-card" data-category="printing" data-id="p1">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="16" y="10" width="32" height="44" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <path d="M12 10H52" stroke="#444" stroke-width="3"/>
-              <rect x="22" y="18" width="20" height="20" fill="#BDBDBD"/>
-              <line x1="22" y1="44" x2="42" y2="44" stroke="#666" stroke-width="2"/>
+              <rect x="16" y="10" width="32" height="44" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <path d="M12 10H52" stroke="#333" stroke-width="3"/>
+              <rect x="22" y="18" width="20" height="20" fill="#B5B5B5"/>
+              <line x1="22" y1="44" x2="42" y2="44" stroke="#555" stroke-width="2"/>
             </svg>
           </div>
           <h3 data-i18n="p1Title">大圖海報輸出</h3>
@@ -352,9 +380,9 @@
         <div class="item-card" data-category="printing" data-id="p2">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="10" y="20" width="38" height="26" rx="2" fill="#D4D4D4" stroke="#666" stroke-width="2"/>
-              <rect x="16" y="14" width="38" height="26" rx="2" fill="#EFEFEF" stroke="#666" stroke-width="2"/>
-              <rect x="22" y="20" width="14" height="14" fill="#BDBDBD"/>
+              <rect x="10" y="20" width="38" height="26" rx="2" fill="#D4D4D4" stroke="#555" stroke-width="2"/>
+              <rect x="16" y="14" width="38" height="26" rx="2" fill="#EFEFEF" stroke="#555" stroke-width="2"/>
+              <rect x="22" y="20" width="14" height="14" fill="#B5B5B5"/>
             </svg>
           </div>
           <h3 data-i18n="p2Title">明信片／應援小卡印製</h3>
@@ -365,9 +393,9 @@
         <div class="item-card" data-category="printing" data-id="p3">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="12" y="12" width="40" height="40" rx="2" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <path d="M18 44L44 18" stroke="#999" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="22" y="24" width="20" height="16" fill="#BDBDBD"/>
+              <rect x="12" y="12" width="40" height="40" rx="2" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <path d="M18 44L44 18" stroke="#888" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="22" y="24" width="20" height="16" fill="#B5B5B5"/>
             </svg>
           </div>
           <h3 data-i18n="p3Title">落地窗貼輸出與施工</h3>
@@ -378,8 +406,8 @@
         <div class="item-card" data-category="printing" data-id="p4">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="14" y="20" width="36" height="22" rx="3" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <circle cx="32" cy="31" r="6" fill="#BDBDBD"/>
+              <rect x="14" y="20" width="36" height="22" rx="3" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <circle cx="32" cy="31" r="6" fill="#B5B5B5"/>
             </svg>
           </div>
           <h3 data-i18n="p4Title">客製杯套／標籤貼紙印製</h3>
@@ -390,8 +418,8 @@
         <div class="item-card" data-category="printing" data-id="p5">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <rect x="20" y="12" width="24" height="34" rx="4" fill="#E5E5E5" stroke="#666" stroke-width="2"/>
-              <ellipse cx="32" cy="50" rx="14" ry="4" fill="#BDBDBD" stroke="#666" stroke-width="1.5"/>
+              <rect x="20" y="12" width="24" height="34" rx="4" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
+              <ellipse cx="32" cy="50" rx="14" ry="4" fill="#B5B5B5" stroke="#555" stroke-width="1.5"/>
             </svg>
           </div>
           <h3 data-i18n="p5Title">客製周邊小量製作</h3>
@@ -402,11 +430,11 @@
     </div>
   </section>
 
-  <!-- 客戶整體需求表單 -->
-  <section id="inquiry" class="section section-alt">
+  <!-- 06 客戶整體需求表單 -->
+  <section id="inquiry" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">05 / INTEGRATED INQUIRY FORM</span>
+        <span class="section-tag">06 / INTEGRATED INQUIRY FORM</span>
         <h2 data-i18n="formTitle">客戶整體需求表單與場勘預約</h2>
         <p data-i18n="formSub">填寫基本資訊與需求項目，我們將為您提供快速報價試算與線下場勘諮詢安排。</p>
       </div>
@@ -464,8 +492,12 @@
           <label class="block-label"><span data-i18n="lblServices">服務需求選擇（可複選，同時選取場地＋設計＋印刷享組合優惠）</span> <span class="req">*</span></label>
           <div class="checkbox-grid">
             <label class="check-card">
-              <input type="checkbox" name="services" value="venue" />
-              <span data-i18n="srvVenue">線下場地租借（1F + B1）</span>
+              <input type="checkbox" name="services" value="venue_weekday" />
+              <span data-i18n="srvVenueWeekday">場地租借：週一至週四（NTD 7,000）</span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" name="services" value="venue_weekend" />
+              <span data-i18n="srvVenueWeekend">場地租借：週五及例假日（NTD 8,500）</span>
             </label>
             <label class="check-card">
               <input type="checkbox" name="services" value="catering" />
@@ -509,7 +541,7 @@
 
         <div class="form-block">
           <label class="block-label" for="event-notes" data-i18n="lblNotes">活動內容說明與其他需求備註</label>
-          <textarea id="event-notes" name="eventNotes" rows="3" data-i18n-placeholder="phNotes" placeholder="簡述您的展覽主題、預算區間、預計印製數量或飲品外燴需求..."></textarea>
+          <textarea id="event-notes" name="eventNotes" rows="3" data-i18n-placeholder="phNotes" placeholder="簡述您的展覽主題、統編需求、預計印製數量或飲品外燴需求..."></textarea>
         </div>
 
         <div class="form-actions">
@@ -535,9 +567,12 @@
   <!-- 頁尾 -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <strong>muxu<sup>®</sup> <span data-i18n="brandSub">沐序工作室</span></strong>
-        <p data-i18n="footerAddr">臺北市信義區和平東路三段391巷13號 1F / B1（近捷運麟光站）</p>
+      <div class="footer-brand">
+        <img src="assets/muxu-logo.png" alt="muxu®" class="footer-logo-img" />
+        <div>
+          <strong>muxu<sup>®</sup> <span data-i18n="brandSub">沐序工作室</span></strong>
+          <p data-i18n="footerAddr">臺北市信義區和平東路三段391巷13號 1F / B1（近捷運麟光站）</p>
+        </div>
       </div>
       <div class="footer-links">
         <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener">Instagram @muxu.tw</a>
