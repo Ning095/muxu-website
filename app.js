@@ -23,8 +23,6 @@ const I18N = {
     stat3: "設計・印刷・場租統合",
     stat4Num: "10:00–20:00",
     stat4: "每日租借使用時段",
-    heroNoteTitle: "整合優惠提示：",
-    heroNoteBody: "同時選購「場地租借 + 設計服務 + 印刷製作」三合一方案，即享專屬組合折扣與成品直達現場免運交付。",
     spaceTitle: "場地空間介紹",
     spaceSub: "適合展覽活動、偶像生日應援（生咖）、市集、個人作品展與品牌快閃聚會。",
     spaceC1Title: "交通位置與空間規模",
@@ -83,15 +81,15 @@ const I18N = {
     d3Title: "1F 落地窗貼客製設計", d3Desc: "依 Muxu 1F 兩面約 200cm 落地窗比例設計，打造門面打卡焦點。",
     d4Title: "飲品杯套／貼紙設計", d4Desc: "搭配活動飲品外燴選購，強化主題一致性的應援配件。",
     d5Title: "客製化周邊商品設計", d5Desc: "壓克力立牌、徽章、吊飾或帆布袋等活動販售／贈品設計。",
-    d6Title: "作品集／紀念冊排版", d6Desc: "適合展覽結束後留存紀念或創作者個人作品集編排。",
+    d6Title: "其他設計物需求", d6Desc: "如有其他設計物需求可另外洽詢。",
     printTitle: "印刷商品項目",
     printSub: "設計完稿直接轉入印製並品檢，活動當日成品直達 Muxu 現場備妥（以下為灰色極簡示意圖示）。",
     p1Title: "大圖海報輸出", p1Desc: "A1 / A2 / B2 規格，精準對齊 1F 畫軌吊掛尺寸，免自行搬運。",
-    p2Title: "明信片／應援小卡印製", p2Desc: "提供象牙卡、美術紙與霧面／局部上光等紙質選擇，少量可印。",
+    p2Title: "明信片／應援小卡印製", p2Desc: "提供多種封膜（如 亮面、霧面、鐳射等）選擇。",
     p3Title: "落地窗貼輸出與施工", p3Desc: "專業透視／霧面窗貼輸出，活動前協助張貼完成、免除氣泡失誤。",
     p4Title: "客製杯套／標籤貼紙印製", p4Desc: "搭配活動外燴飲品直接套用，或作為現場打卡贈品。",
     p5Title: "客製周邊小量製作", p5Desc: "壓克力立牌、圓形徽章、酷卡套組等，支援展覽後加印服務。",
-    btnAdd: "+ 加入需求清單", btnAdded: "✓ 已加入需求清單",
+    btnAdd: "+ 加入需求清單", btnAdded: "✓ 已加入需求清單", btnInquireOther: "前往表單洽詢 ↓",
     catDesign: "設計", catPrint: "印刷",
     formTitle: "客戶整體需求表單與場勘預約",
     formSub: "填寫基本資訊與需求項目後，系統將自動寄送至官方信箱 muxu.studio13@gmail.com，為您安排報價試算與線下場勘諮詢。",
@@ -106,9 +104,11 @@ const I18N = {
     optType3: "小型市集 / 品牌快閃", optType4: "講座 / 工作坊 / 私人聚會",
     optType5: "僅線上設計與印刷委託（無場地需求）",
     lblEventDate: "預計活動日期 / 交件區間",
+    dateRangeSep: "至", ariaDateStart: "開始日期", ariaDateEnd: "結束日期",
+    errDateRange: "結束日期不可早於開始日期，請重新確認。",
     lblGuests: "預計參與人數",
     optGuest1: "20 人以下", optGuest2: "20–40 人（建議規模）", optGuest3: "純線上製作無現場活動",
-    lblServices: "服務需求選擇（可複選，同時選取場地＋設計＋印刷享組合優惠）",
+    lblServices: "服務需求選擇（可複選）",
     srvVenueWeekday: "場地租借：週一至週四（NTD 7,000）",
     srvVenueWeekend: "場地租借：週五及例假日（NTD 8,500）",
     srvCatering: "活動飲品外燴（選購）",
@@ -118,15 +118,16 @@ const I18N = {
     lblVisitNeed: "是否需要預約現場場勘與面對面諮詢？",
     optVisitYes: "是，希望預約線下場勘（臺北市信義區）",
     optVisitNo: "否，先提供線上報價與諮詢即可",
-    lblVisitDate: "希望場勘日期",
+    lblVisitDate: "希望場勘星期",
+    optDay1: "週一", optDay2: "週二", optDay3: "週三", optDay4: "週四",
+    optDay5: "週五", optDay6: "週六", optDay7: "週日", optDayAny: "皆可（另行協調）",
     lblVisitSlot: "希望場勘時段",
-    optSlot1: "平日下午（13:00–17:00）", optSlot2: "平日晚間（18:00–20:30）", optSlot3: "假日時段（另行協調）",
+    optSlot1: "平日下午（13:00–17:00）", optSlot2: "平日晚間（18:00–20:30）", optSlot3: "假日時段（另行協調）", optSlot4: "全日都可",
     lblNotes: "活動內容說明與其他需求備註",
     phNotes: "簡述您的展覽主題、統編需求、預計印製數量或飲品外燴需求...",
     btnSubmit: "送出整合需求表單", btnSending: "正在自動寄送…", btnReset: "清除重填",
     resTitle: "✓ 已自動寄送至 Muxu 官方信箱",
     resSentDesc: "您的需求單已送達 muxu.studio13@gmail.com，我們將儘快透過 Email 或社群與您聯繫報價與場勘時間。",
-    resBundle: "符合「設計 × 印刷 × 場地」三合一組合優惠",
     btnSendIg: "前往 @muxu.tw IG 私訊（備用） ↗",
     errSendTitle: "表單送出失敗",
     errSendFallback: "信件暫時無法自動寄出，請稍後再試，或直接點擊下方按鈕前往 @muxu.tw IG 私訊聯繫。",
@@ -155,8 +156,6 @@ const I18N = {
     stat2Num: "20–40 ppl", stat2: "Recommended Capacity",
     stat3Num: "3-in-1", stat3: "Design · Print · Venue",
     stat4Num: "10:00–20:00", stat4: "Daily Rental Hours",
-    heroNoteTitle: "Bundle Offer: ",
-    heroNoteBody: "Combine Venue Rental + Graphic Design + Printing to enjoy exclusive bundle discounts and direct on-site print delivery.",
     spaceTitle: "Space Overview",
     spaceSub: "Ideal for exhibitions, idol birthday cafés, mini markets, solo shows, and brand pop-ups.",
     spaceC1Title: "Location & Capacity",
@@ -214,15 +213,15 @@ const I18N = {
     d3Title: "1F Custom Window Decal Design", d3Desc: "Tailored to Muxu's ~200cm 1F windows for an eye-catching storefront.",
     d4Title: "Drink Cup Sleeve & Sticker Design", d4Desc: "Matches optional beverage catering for a cohesive event theme.",
     d5Title: "Custom Merchandise Design", d5Desc: "Acrylic stands, badges, keychains, or tote bags for event sales/gifts.",
-    d6Title: "Portfolio & Zine Layout", d6Desc: "Post-event commemorative booklet or personal artist portfolio layout.",
+    d6Title: "Other Design Needs", d6Desc: "For any other custom design needs, please feel free to inquire separately.",
     printTitle: "Printing Products",
     printSub: "Direct-to-print from final artwork, quality-checked and ready at the venue on event day.",
     p1Title: "Large Format Poster Printing", p1Desc: "A1 / A2 / B2 sizes aligned with 1F hanging rails—zero transport hassle.",
-    p2Title: "Postcard & Photo Card Printing", p2Desc: "Ivory card, fine art paper, matte/spot UV finishes; small batches welcome.",
+    p2Title: "Postcard & Photo Card Printing", p2Desc: "Available with a variety of lamination finishes (glossy, matte, holographic/laser, etc.).",
     p3Title: "Window Decal Print & Install", p3Desc: "Professional perforated or matte vinyl installed before your event.",
     p4Title: "Custom Cup Sleeves & Stickers", p4Desc: "Ready to pair with beverage catering or as check-in giveaways.",
     p5Title: "Small-Batch Custom Merch", p5Desc: "Acrylic stands, pin badges, and card sets with easy post-event reprints.",
-    btnAdd: "+ Add to Inquiry", btnAdded: "✓ Added",
+    btnAdd: "+ Add to Inquiry", btnAdded: "✓ Added", btnInquireOther: "Inquire via Form ↓",
     catDesign: "Design", catPrint: "Print",
     formTitle: "Integrated Inquiry & Site Visit Booking",
     formSub: "Fill out your details and we will automatically send your inquiry to muxu.studio13@gmail.com for a fast quote and site visit scheduling.",
@@ -236,10 +235,12 @@ const I18N = {
     optType1: "Idol Birthday Café / Fan Event", optType2: "Solo Exhibition / Mini Gallery",
     optType3: "Mini Market / Brand Pop-up", optType4: "Talk / Workshop / Private Party",
     optType5: "Online Design & Printing Only (No Venue)",
-    lblEventDate: "Target Event / Delivery Date",
+    lblEventDate: "Target Event / Delivery Date Range",
+    dateRangeSep: "to", ariaDateStart: "Start date", ariaDateEnd: "End date",
+    errDateRange: "End date cannot be earlier than start date.",
     lblGuests: "Estimated Guests",
     optGuest1: "Under 20 guests", optGuest2: "20–40 guests (Recommended)", optGuest3: "Online order only",
-    lblServices: "Services Needed (Check Venue + Design + Print for bundle discount)",
+    lblServices: "Services Needed (Select all that apply)",
     srvVenueWeekday: "Venue Rental: Mon–Thu (NTD 7,000)",
     srvVenueWeekend: "Venue Rental: Fri & Holidays (NTD 8,500)",
     srvCatering: "Event Beverage Catering (Optional)",
@@ -249,15 +250,16 @@ const I18N = {
     lblVisitNeed: "Would you like to book an in-person site visit?",
     optVisitYes: "Yes, book a site visit (Xinyi Dist., Taipei)",
     optVisitNo: "No, online quote & consultation only",
-    lblVisitDate: "Preferred Visit Date",
+    lblVisitDate: "Preferred Day of Week",
+    optDay1: "Monday", optDay2: "Tuesday", optDay3: "Wednesday", optDay4: "Thursday",
+    optDay5: "Friday", optDay6: "Saturday", optDay7: "Sunday", optDayAny: "Any day / Flexible",
     lblVisitSlot: "Preferred Time Slot",
-    optSlot1: "Weekday Afternoon (13:00–17:00)", optSlot2: "Weekday Evening (18:00–20:30)", optSlot3: "Weekend (By arrangement)",
+    optSlot1: "Weekday Afternoon (13:00–17:00)", optSlot2: "Weekday Evening (18:00–20:30)", optSlot3: "Weekend (By arrangement)", optSlot4: "Available all day",
     lblNotes: "Event Details & Notes",
     phNotes: "Share your theme, Tax ID needs, print quantities, or catering preferences...",
     btnSubmit: "Send Inquiry", btnSending: "Sending…", btnReset: "Reset Form",
     resTitle: "✓ Sent to Muxu Official Email",
     resSentDesc: "Your inquiry has been delivered to muxu.studio13@gmail.com. We will follow up shortly via email or social media.",
-    resBundle: "Eligible for 3-in-1 Bundle Discount",
     btnSendIg: "DM @muxu.tw on Instagram (Backup) ↗",
     errSendTitle: "Failed to Send Inquiry",
     errSendFallback: "We could not send your inquiry right now. Please try again later or DM @muxu.tw on Instagram.",
@@ -286,8 +288,6 @@ const I18N = {
     stat2Num: "20–40명", stat2: "권장 수용 인원",
     stat3Num: "3-in-1", stat3: "디자인·인쇄·대관 통합",
     stat4Num: "10:00–20:00", stat4: "일일 대관 이용 시간",
-    heroNoteTitle: "통합 패키지 혜택: ",
-    heroNoteBody: "「공간 대관 + 디자인 + 인쇄 제작」을 함께 이용하시면 패키지 할인과 인쇄물 현장 직배송 혜택을 드립니다.",
     spaceTitle: "공간 소개",
     spaceSub: "전시회, 아이돌 생일 카페(생카), 플리마켓, 개인전 및 브랜드 팝업에 최적화되어 있습니다.",
     spaceC1Title: "위치 및 규모",
@@ -345,15 +345,15 @@ const I18N = {
     d3Title: "1F 통유리 시트지 디자인", d3Desc: "Muxu 1F 약 200cm 유리창 비율에 맞춘 포토존 외관 시트지 디자인.",
     d4Title: "음료 컵홀더 / 스티커 디자인", d4Desc: "음료 케이터링과 연계하여 통일감 있는 특전 굿즈 제작.",
     d5Title: "맞춤형 굿즈 디자인", d5Desc: "아크릴 스탠드, 핀버튼, 키링, 에코백 등 행사 판매·증정용 디자인.",
-    d6Title: "포트폴리오 / 기념 책자 편집", d6Desc: "전시 종료 후 기념 도록 및 개인 작품집 레이아웃 디자인.",
+    d6Title: "기타 디자인 문의", d6Desc: "기타 디자인 제작이 필요하신 경우 별도로 문의해 주세요.",
     printTitle: "인쇄 상품 안내",
     printSub: "디자인 완료 후 바로 인쇄·검수하여 행사 당일 Muxu 현장에 비치해 드립니다.",
     p1Title: "대형 포스터 출력", p1Desc: "A1 / A2 / B2 규격, 1F 레일 규격에 맞춰 출력 및 현장 전달.",
-    p2Title: "엽서 / 포토카드 인쇄", p2Desc: "고급지·무광 코팅 등 다양한 용지 선택 가능, 소량 제작 지원.",
+    p2Title: "엽서 / 포토카드 인쇄", p2Desc: "유광, 무광, 홀로그램(레이저) 등 다양한 코팅 옵션을 제공합니다.",
     p3Title: "유리창 시트지 출력·시공", p3Desc: "행사 전 전문 시공 완료로 기포 걱정 없는 깔끔한 외관 연출.",
     p4Title: "맞춤 컵홀더 / 라벨 스티커", p4Desc: "음료 케이터링 옵션과 바로 결합하거나 현장 증정용으로 활용.",
     p5Title: "소량 맞춤 굿즈 제작", p5Desc: "아크릴 스탠드, 뱃지, 포토카드 세트 등 전시 후 추가 인쇄 가능.",
-    btnAdd: "+ 문의 목록에 추가", btnAdded: "✓ 추가됨",
+    btnAdd: "+ 문의 목록에 추가", btnAdded: "✓ 추가됨", btnInquireOther: "문의 양식으로 이동 ↓",
     catDesign: "디자인", catPrint: "인쇄",
     formTitle: "통합 수요 양식 및 오프라인 답사 예약",
     formSub: "기본 정보와 원하시는 서비스를 작성해 주시면 공식 이메일(muxu.studio13@gmail.com)로 자동 발송되어 빠른 견적과 현장 답사 일정을 안내해 드립니다.",
@@ -367,10 +367,12 @@ const I18N = {
     optType1: "아이돌 생일 카페 (생카)", optType2: "개인전 / 소규모 전시",
     optType3: "플리마켓 / 브랜드 팝업", optType4: "강연 / 워크숍 / 프라이빗 파티",
     optType5: "온라인 디자인·인쇄만 의뢰 (대관 없음)",
-    lblEventDate: "예정 행사일 / 납기일",
+    lblEventDate: "예정 행사 기간 / 납기 구간",
+    dateRangeSep: "~", ariaDateStart: "시작 날짜", ariaDateEnd: "종료 날짜",
+    errDateRange: "종료 날짜는 시작 날짜보다 빠를 수 없습니다.",
     lblGuests: "예상 참여 인원",
     optGuest1: "20명 이하", optGuest2: "20–40명 (권장 규모)", optGuest3: "온라인 제작만 진행",
-    lblServices: "필요 서비스 선택 (대관+디자인+인쇄 동시 선택 시 패키지 할인)",
+    lblServices: "필요 서비스 선택 (복수 선택 가능)",
     srvVenueWeekday: "공간 대관: 월–목 (NTD 7,000)",
     srvVenueWeekend: "공간 대관: 금요일 및 공휴일 (NTD 8,500)",
     srvCatering: "음료 케이터링 (선택)",
@@ -380,15 +382,16 @@ const I18N = {
     lblVisitNeed: "현장 답사 및 대면 상담을 예약하시겠습니까?",
     optVisitYes: "네, 현장 답사를 예약합니다 (타이베이 신이구)",
     optVisitNo: "아니요, 온라인 견적 및 상담만 먼저 받겠습니다",
-    lblVisitDate: "희망 답사 날짜",
+    lblVisitDate: "희망 답사 요일",
+    optDay1: "월요일", optDay2: "화요일", optDay3: "수요일", optDay4: "목요일",
+    optDay5: "금요일", optDay6: "토요일", optDay7: "일요일", optDayAny: "요일 무관 (별도 협의)",
     lblVisitSlot: "희망 답사 시간대",
-    optSlot1: "평일 오후 (13:00–17:00)", optSlot2: "평일 저녁 (18:00–20:30)", optSlot3: "주말 (별도 협의)",
+    optSlot1: "평일 오후 (13:00–17:00)", optSlot2: "평일 저녁 (18:00–20:30)", optSlot3: "주말 (별도 협의)", optSlot4: "종일 가능",
     lblNotes: "행사 상세 내용 및 기타 요청사항",
     phNotes: "전시 주제, 세금계산서 필요 여부, 예상 인쇄 수량 등을 적어주세요...",
     btnSubmit: "통합 문의 보내기", btnSending: "전송 중…", btnReset: "초기화",
     resTitle: "✓ Muxu 공식 이메일로 자동 발송되었습니다",
     resSentDesc: "문의 내용이 muxu.studio13@gmail.com으로 정상 전달되었습니다. 확인 후 이메일 또는 SNS로 빠르게 연락드리겠습니다.",
-    resBundle: "「디자인 × 인쇄 × 대관」 3-in-1 패키지 할인 대상",
     btnSendIg: "@muxu.tw 인스타그램 DM 보내기 (예비) ↗",
     errSendTitle: "문의 전송 실패",
     errSendFallback: "현재 자동 이메일 발송에 실패했습니다. 잠시 후 다시 시도하거나 @muxu.tw 인스타그램 DM으로 문의해 주세요.",
@@ -417,8 +420,6 @@ const I18N = {
     stat2Num: "20–40名", stat2: "推奨収容人数",
     stat3Num: "3-in-1", stat3: "デザイン・印刷・会場統合",
     stat4Num: "10:00–20:00", stat4: "1日の利用時間枠",
-    heroNoteTitle: "セット割引のご案内：",
-    heroNoteBody: "「会場レンタル＋デザイン＋印刷」の3点セットをご利用いただくと、セット割引と会場への印刷物直送特典が適用されます。",
     spaceTitle: "スペース紹介",
     spaceSub: "展示会、推し活・センイルカフェ、マルシェ、個展、ポップアップに最適です。",
     spaceC1Title: "アクセス・規模",
@@ -476,15 +477,15 @@ const I18N = {
     d3Title: "1F 窓ステッカーデザイン", d3Desc: "Muxu 1Fの約200cm窓サイズに合わせたフォトスポット用デザイン。",
     d4Title: "カップホルダー・ステッカー", d4Desc: "ケータリングと組み合わせられる統一感あるイベント特典デザイン。",
     d5Title: "オリジナルグッズデザイン", d5Desc: "アクリルスタンド、缶バッジ、キーホルダー、トートバッグ等。",
-    d6Title: "作品集・記念冊子レイアウト", d6Desc: "展示後の記念ZINEや個人ポートフォリオの組版デザイン。",
+    d6Title: "その他のデザイン相談", d6Desc: "その他のデザイン制作のご要望は、別途お気軽にお問い合わせください。",
     printTitle: "印刷商品ラインナップ",
     printSub: "デザイン入稿から印刷・検品まで一括対応し、開催当日にMuxu会場へ直接ご用意します。",
     p1Title: "大判ポスター印刷", p1Desc: "A1 / A2 / B2サイズ。1Fピクチャーレール規格に合わせ、持ち運び不要。",
-    p2Title: "ポストカード・トレカ印刷", p2Desc: "上質紙・マットPPなど用紙選択可。小ロット印刷にも対応。",
+    p2Title: "ポストカード・トレカ印刷", p2Desc: "グロス・マット・レーザー（ホログラム）など、多彩なラミネート加工からお選びいただけます。",
     p3Title: "窓ステッカー印刷・施工", p3Desc: "開催前にプロが綺麗に貼り付け施工。気泡やズレの心配なし。",
     p4Title: "カップホルダー・シール印刷", p4Desc: "ケータリングドリンクへの装着や来場者特典として活用可能。",
     p5Title: "小ロットオリジナルグッズ", p5Desc: "アクリルスタンド、缶バッジ等。展示終了後の追加増刷にも対応。",
-    btnAdd: "+ リストに追加", btnAdded: "✓ 追加済み",
+    btnAdd: "+ リストに追加", btnAdded: "✓ 追加済み", btnInquireOther: "フォームから相談 ↓",
     catDesign: "デザイン", catPrint: "印刷",
     formTitle: "統合お問い合わせ・内見予約フォーム",
     formSub: "必要事項をご記入いただくと、公式メール（muxu.studio13@gmail.com）へ自動送信され、お見積り案内と現地内見の日程調整を行います。",
@@ -498,10 +499,12 @@ const I18N = {
     optType1: "推し活・センイルカフェ", optType2: "個展・ミニ展示会",
     optType3: "ミニマルシェ・ポップアップ", optType4: "トーク・ワークショップ・貸切会",
     optType5: "デザイン・印刷のみ（会場利用なし）",
-    lblEventDate: "開催予定日 / 納品希望日",
+    lblEventDate: "開催予定期間 / 納品希望区間",
+    dateRangeSep: "〜", ariaDateStart: "開始日", ariaDateEnd: "終了日",
+    errDateRange: "終了日は開始日以降の日付を選択してください。",
     lblGuests: "想定参加人数",
     optGuest1: "20名以下", optGuest2: "20〜40名（推奨規模）", optGuest3: "オンライン制作のみ",
-    lblServices: "ご希望サービス（会場＋デザイン＋印刷の同時選択でセット割引）",
+    lblServices: "ご希望サービス（複数選択可）",
     srvVenueWeekday: "会場レンタル：月〜木（NTD 7,000）",
     srvVenueWeekend: "会場レンタル：金・祝日（NTD 8,500）",
     srvCatering: "ドリンクケータリング（任意）",
@@ -511,15 +514,16 @@ const I18N = {
     lblVisitNeed: "事前の現地内見・対面相談をご希望ですか？",
     optVisitYes: "はい、現地内見を予約します（台北市信義区）",
     optVisitNo: "いいえ、まずはオンライン見積りのみ希望します",
-    lblVisitDate: "内見希望日",
+    lblVisitDate: "内見希望曜日",
+    optDay1: "月曜日", optDay2: "火曜日", optDay3: "水曜日", optDay4: "木曜日",
+    optDay5: "金曜日", optDay6: "土曜日", optDay7: "日曜日", optDayAny: "いつでも可・相談",
     lblVisitSlot: "ご希望時間帯",
-    optSlot1: "平日午後（13:00–17:00）", optSlot2: "平日夜間（18:00–20:30）", optSlot3: "土日祝（別途調整）",
+    optSlot1: "平日午後（13:00–17:00）", optSlot2: "平日夜間（18:00–20:30）", optSlot3: "土日祝（別途調整）", optSlot4: "終日可能",
     lblNotes: "イベント詳細・その他ご要望",
     phNotes: "テーマ、統一番号の有無、印刷予定枚数、ケータリングのご希望等をお知らせください...",
     btnSubmit: "お問い合わせを送信する", btnSending: "送信中…", btnReset: "リセット",
     resTitle: "✓ Muxu 公式メールへ自動送信しました",
     resSentDesc: "お問い合わせ内容は muxu.studio13@gmail.com へ届きました。確認後、メールまたはSNSにてご連絡いたします。",
-    resBundle: "「デザイン × 印刷 × 会場」3点セット割引対象",
     btnSendIg: "@muxu.tw Instagram DMで送る（予備） ↗",
     errSendTitle: "送信に失敗しました",
     errSendFallback: "現在メールを自動送信できません。時間をおいて再試行いただくか、@muxu.tw Instagram DMよりご連絡ください。",
@@ -660,6 +664,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (dict[key] !== undefined) el.placeholder = dict[key];
     });
 
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.dataset.i18nAria;
+      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+    });
+
     updateCardButtons();
     renderSelectedSummary();
   }
@@ -675,8 +684,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const formErrorMsg = document.getElementById("form-error-msg");
   const resultPanel = document.getElementById("result-panel");
   const resultText = document.getElementById("result-text");
-  const bundleBadge = document.getElementById("bundle-badge");
   const resetBtn = document.getElementById("reset-btn");
+  const eventDateStart = document.getElementById("event-date-start");
+  const eventDateEnd = document.getElementById("event-date-end");
+
+  if (eventDateStart && eventDateEnd) {
+    eventDateStart.addEventListener("change", () => {
+      eventDateEnd.min = eventDateStart.value || "";
+      if (eventDateEnd.value && eventDateStart.value && eventDateEnd.value < eventDateStart.value) {
+        eventDateEnd.value = eventDateStart.value;
+      }
+    });
+  }
 
   let isSubmitting = false;
 
@@ -711,6 +730,13 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const eventDateStartVal = eventDateStart ? eventDateStart.value : "";
+    const eventDateEndVal = eventDateEnd ? eventDateEnd.value : "";
+    if (eventDateStartVal && eventDateEndVal && eventDateEndVal < eventDateStartVal) {
+      showFormError(dict.errDateRange);
+      return;
+    }
+
     const serviceMap = {
       venue_weekday: dict.srvVenueWeekday,
       venue_weekend: dict.srvVenueWeekend,
@@ -727,14 +753,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const social = rawSocial || dict.sumNone;
     const typeSelect = document.getElementById("event-type");
     const eventType = typeSelect.options[typeSelect.selectedIndex].textContent;
-    const rawEventDate = document.getElementById("event-date").value;
+
+    let rawEventDate = "";
+    if (eventDateStartVal && eventDateEndVal) {
+      rawEventDate = `${eventDateStartVal} ${dict.dateRangeSep} ${eventDateEndVal}`;
+    } else if (eventDateStartVal) {
+      rawEventDate = eventDateStartVal;
+    } else if (eventDateEndVal) {
+      rawEventDate = `${dict.dateRangeSep} ${eventDateEndVal}`;
+    }
     const eventDate = rawEventDate || dict.sumUnset;
+
     const guestSelect = document.getElementById("guest-count");
     const guestCount = guestSelect.options[guestSelect.selectedIndex].textContent;
     const visitSelect = document.getElementById("visit-need");
     const visitVal = visitSelect.value;
     const visitText = visitSelect.options[visitSelect.selectedIndex].textContent;
-    const rawVisitDate = document.getElementById("visit-date").value;
+    const visitDaySelect = document.getElementById("visit-date");
+    const rawVisitDate = visitDaySelect.options[visitDaySelect.selectedIndex].textContent;
     const visitDate = rawVisitDate || dict.sumUnset;
     const slotSelect = document.getElementById("visit-slot");
     const visitSlot = slotSelect.options[slotSelect.selectedIndex].textContent;
@@ -746,12 +782,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const catLabel = cat === "design" ? dict.catDesign : dict.catPrint;
       return `[${catLabel}] ${getItemTitle(id)}`;
     });
-
-    const hasVenue = checkedValues.some((v) => v.startsWith("venue_"));
-    const isBundle =
-      hasVenue &&
-      checkedValues.includes("design") &&
-      checkedValues.includes("printing");
 
     const summaryLines = [
       dict.sumHeader,
@@ -773,10 +803,11 @@ document.addEventListener("DOMContentLoaded", () => {
       clientSocial: rawSocial,
       eventType,
       eventDate: rawEventDate,
+      eventDateStart: eventDateStartVal,
+      eventDateEnd: eventDateEndVal,
       guestCount,
       services: checkedLabels,
       selectedItems: pickedList,
-      bundleEligible: isBundle,
       visitNeed: visitText,
       visitDate: visitVal === "yes" ? rawVisitDate : "",
       visitSlot: visitVal === "yes" ? visitSlot : "",
@@ -806,10 +837,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      bundleBadge.classList.toggle("hidden", !isBundle);
       resultText.textContent = summaryText;
       resultPanel.classList.remove("hidden");
       form.reset();
+      if (eventDateEnd) eventDateEnd.min = "";
       clearSelectedItems();
       resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch {
@@ -823,6 +854,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   resetBtn.addEventListener("click", () => {
     clearSelectedItems();
+    if (eventDateEnd) eventDateEnd.min = "";
     hideFormError();
     resultPanel.classList.add("hidden");
   });

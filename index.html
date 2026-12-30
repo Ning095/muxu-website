@@ -83,10 +83,6 @@
             <span class="stat-label" data-i18n="stat4">每日租借使用時段</span>
           </div>
         </div>
-        <div class="hero-note">
-          <strong data-i18n="heroNoteTitle">整合優惠提示：</strong>
-          <span data-i18n="heroNoteBody">同時選購「場地租借 + 設計服務 + 印刷製作」三合一方案，即享專屬組合折扣與成品直達現場免運交付。</span>
-        </div>
       </div>
     </div>
   </section>
@@ -104,7 +100,7 @@
         <article class="card">
           <h3 data-i18n="spaceC1Title">交通位置與空間規模</h3>
           <ul class="clean-list">
-            <li><strong data-i18n="addrLabel">地址：</strong><span data-i18n="addrVal">臺北市信義區和平東路三段391巷13號 1F 與 B1</span></li>
+            <li><strong data-i18n="addrLabel">地址：</strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%92%8C%E5%B9%B3%E6%9D%B1%E8%B7%AF%E4%B8%89%E6%AE%B5391%E5%B7%B713%E8%99%9F" target="_blank" rel="noopener" class="map-link"><span data-i18n="addrVal">臺北市信義區和平東路三段391巷13號 1F 與 B1</span> ↗</a></li>
             <li><strong data-i18n="mrtLabel">交通：</strong><span data-i18n="mrtVal">捷運文湖線「麟光站」步行約 4 分鐘</span></li>
             <li><strong data-i18n="capLabel">容納人數：</strong><span data-i18n="capVal">約 20–40 人（包含地上一樓與地下室一樓）</span></li>
             <li><strong data-i18n="igLabel">現場照片與最新檔期：</strong><span data-i18n="igPrefix">請參閱官方 Instagram 主頁</span> <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener">@muxu.tw ↗</a></li>
@@ -335,19 +331,17 @@
           <button type="button" class="select-btn" data-i18n="btnAdd">+ 加入需求清單</button>
         </div>
 
-        <div class="item-card" data-category="design" data-id="d6">
+        <div class="item-card-note" data-id="d6">
           <div class="item-icon">
             <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-              <path d="M12 14H31V50H12V14Z" fill="#E5E5E5" stroke="#555" stroke-width="2"/>
-              <path d="M33 14H52V50H33V14Z" fill="#D4D4D4" stroke="#555" stroke-width="2"/>
-              <line x1="17" y1="23" x2="26" y2="23" stroke="#555" stroke-width="2"/>
-              <line x1="38" y1="23" x2="47" y2="23" stroke="#555" stroke-width="2"/>
-              <line x1="38" y1="30" x2="47" y2="30" stroke="#888" stroke-width="2"/>
+              <rect x="12" y="14" width="40" height="36" rx="4" fill="#E5E5E5" stroke="#555" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="32" y1="24" x2="32" y2="40" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="24" y1="32" x2="40" y2="32" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 data-i18n="d6Title">作品集／紀念冊排版</h3>
-          <p data-i18n="d6Desc">適合展覽結束後留存紀念或創作者個人作品集編排。</p>
-          <button type="button" class="select-btn" data-i18n="btnAdd">+ 加入需求清單</button>
+          <h3 data-i18n="d6Title">其他設計物需求</h3>
+          <p data-i18n="d6Desc">如有其他設計物需求可另外洽詢。</p>
+          <a href="#inquiry" class="select-btn select-link-btn" data-i18n="btnInquireOther">前往表單洽詢 ↓</a>
         </div>
       </div>
     </div>
@@ -386,7 +380,7 @@
             </svg>
           </div>
           <h3 data-i18n="p2Title">明信片／應援小卡印製</h3>
-          <p data-i18n="p2Desc">提供象牙卡、美術紙與霧面／局部上光等紙質選擇，少量可印。</p>
+          <p data-i18n="p2Desc">提供多種封膜（如 亮面、霧面、鐳射等）選擇。</p>
           <button type="button" class="select-btn" data-i18n="btnAdd">+ 加入需求清單</button>
         </div>
 
@@ -474,8 +468,12 @@
           </div>
 
           <div class="form-group">
-            <label for="event-date" data-i18n="lblEventDate">預計活動日期 / 交件區間</label>
-            <input type="date" id="event-date" name="eventDate" />
+            <label for="event-date-start" data-i18n="lblEventDate">預計活動日期 / 交件區間</label>
+            <div class="date-range-inputs">
+              <input type="date" id="event-date-start" name="eventDateStart" aria-label="開始日期" data-i18n-aria="ariaDateStart" />
+              <span class="date-range-sep" data-i18n="dateRangeSep">至</span>
+              <input type="date" id="event-date-end" name="eventDateEnd" aria-label="結束日期" data-i18n-aria="ariaDateEnd" />
+            </div>
           </div>
 
           <div class="form-group">
@@ -489,7 +487,7 @@
         </div>
 
         <div class="form-block">
-          <label class="block-label"><span data-i18n="lblServices">服務需求選擇（可複選，同時選取場地＋設計＋印刷享組合優惠）</span> <span class="req">*</span></label>
+          <label class="block-label"><span data-i18n="lblServices">服務需求選擇（可複選）</span> <span class="req">*</span></label>
           <div class="checkbox-grid">
             <label class="check-card">
               <input type="checkbox" name="services" value="venue_weekday" />
@@ -525,8 +523,17 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="visit-date" data-i18n="lblVisitDate">希望場勘日期</label>
-              <input type="date" id="visit-date" name="visitDate" />
+              <label for="visit-date" data-i18n="lblVisitDate">希望場勘星期</label>
+              <select id="visit-date" name="visitDate">
+                <option value="mon" data-i18n="optDay1">週一</option>
+                <option value="tue" data-i18n="optDay2">週二</option>
+                <option value="wed" data-i18n="optDay3">週三</option>
+                <option value="thu" data-i18n="optDay4">週四</option>
+                <option value="fri" data-i18n="optDay5">週五</option>
+                <option value="sat" data-i18n="optDay6">週六</option>
+                <option value="sun" data-i18n="optDay7">週日</option>
+                <option value="any" data-i18n="optDayAny">皆可（另行協調）</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="visit-slot" data-i18n="lblVisitSlot">希望場勘時段</label>
@@ -534,6 +541,7 @@
                 <option value="s1" data-i18n="optSlot1">平日下午（13:00–17:00）</option>
                 <option value="s2" data-i18n="optSlot2">平日晚間（18:00–20:30）</option>
                 <option value="s3" data-i18n="optSlot3">假日時段（另行協調）</option>
+                <option value="s4" data-i18n="optSlot4">全日都可</option>
               </select>
             </div>
           </div>
@@ -564,7 +572,6 @@
       <div id="result-panel" class="result-panel card hidden" aria-live="polite">
         <div class="result-header">
           <h3 data-i18n="resTitle">✓ 已自動寄送至 Muxu 官方信箱</h3>
-          <span id="bundle-badge" class="bundle-badge hidden" data-i18n="resBundle">符合「設計 × 印刷 × 場地」三合一組合優惠</span>
         </div>
         <p class="result-desc" data-i18n="resSentDesc">您的需求單已送達 muxu.studio13@gmail.com，我們將儘快透過 Email 或社群與您聯繫報價與場勘時間。</p>
         <pre id="result-text" class="result-pre"></pre>
@@ -582,7 +589,7 @@
         <img src="assets/muxu-logo.png" alt="muxu®" class="footer-logo-img" />
         <div>
           <strong>muxu<sup>®</sup> <span data-i18n="brandSub">沐序工作室</span></strong>
-          <p data-i18n="footerAddr">臺北市信義區和平東路三段391巷13號 1F / B1（近捷運麟光站）</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%87%BA%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E5%8D%80%E5%92%8C%E5%B9%B3%E6%9D%B1%E8%B7%AF%E4%B8%89%E6%AE%B5391%E5%B7%B713%E8%99%9F" target="_blank" rel="noopener" class="footer-map-link"><span data-i18n="footerAddr">臺北市信義區和平東路三段391巷13號 1F / B1（近捷運麟光站）</span> ↗</a></p>
         </div>
       </div>
       <div class="footer-links">

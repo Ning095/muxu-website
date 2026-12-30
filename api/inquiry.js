@@ -63,7 +63,6 @@ function buildEmailContent(payload) {
     guestCount,
     services,
     selectedItems,
-    bundleEligible,
     visitNeed,
     visitDate,
     visitSlot,
@@ -72,9 +71,8 @@ function buildEmailContent(payload) {
     summaryText,
   } = payload;
 
-  const badge = bundleEligible ? "【符合設計 × 印刷 × 場地三合一優惠】" : "";
   const subject = sanitizeHeader(
-    `[Muxu 整合需求] ${clientName}｜${eventType}${bundleEligible ? "（三合一優惠）" : ""}`,
+    `[Muxu 整合需求] ${clientName}｜${eventType}`,
     160
   );
 
@@ -91,7 +89,7 @@ function buildEmailContent(payload) {
       selectedItems.length ? selectedItems.join("\n") : "無",
     ],
     ["線下場勘諮詢預約", visitNeed || "未填寫"],
-    ["希望場勘日期", visitDate || "未填寫"],
+    ["希望場勘星期", visitDate || "未填寫"],
     ["希望場勘時段", visitSlot || "未填寫"],
     ["表單語系", lang || "zh-Hant"],
     ["活動說明與其他備註", eventNotes || "無"],
@@ -99,7 +97,6 @@ function buildEmailContent(payload) {
 
   const textParts = [
     `Muxu 沐序工作室 — 收到新的整合需求表單`,
-    badge,
     `----------------------------------------`,
     ...rows.map(([label, val]) => `${label}：\n${val}\n`),
   ];
@@ -128,11 +125,6 @@ function buildEmailContent(payload) {
     <div style="padding:20px 24px;background:#111827;color:#ffffff;">
       <p style="margin:0 0 4px;font-size:12px;letter-spacing:0.12em;opacity:0.8;">MUXU STUDIO · INTEGRATED INQUIRY</p>
       <h1 style="margin:0;font-size:20px;font-weight:600;">收到新的客戶整合需求與場勘預約</h1>
-      ${
-        bundleEligible
-          ? `<p style="margin:12px 0 0;display:inline-block;padding:4px 10px;border-radius:999px;background:#f59e0b;color:#111827;font-size:12px;font-weight:700;">符合「設計 × 印刷 × 場地」三合一組合優惠</p>`
-          : ""
-      }
     </div>
     <div style="padding:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -280,16 +272,23 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
+  const eventDateStart = sanitizeText(raw.eventDateStart, 30);
+  const eventDateEnd = sanitizeText(raw.eventDateEnd, 30);
+  const eventDate =
+    sanitizeText(raw.eventDate, 80) ||
+    (eventDateStart && eventDateEnd
+      ? `${eventDateStart} 至 ${eventDateEnd}`
+      : eventDateStart || (eventDateEnd ? `至 ${eventDateEnd}` : ""));
+
   const payload = {
     clientName: sanitizeText(raw.clientName, MAX_SHORT_LEN),
     clientEmail: sanitizeText(raw.clientEmail, MAX_SHORT_LEN),
     clientSocial: sanitizeText(raw.clientSocial, MAX_SHORT_LEN),
     eventType: sanitizeText(raw.eventType, MAX_SHORT_LEN),
-    eventDate: sanitizeText(raw.eventDate, 60),
+    eventDate,
     guestCount: sanitizeText(raw.guestCount, 120),
     services: normalizeList(raw.services, 20),
     selectedItems: normalizeList(raw.selectedItems, 40),
-    bundleEligible: Boolean(raw.bundleEligible),
     visitNeed: sanitizeText(raw.visitNeed, MAX_SHORT_LEN),
     visitDate: sanitizeText(raw.visitDate, 60),
     visitSlot: sanitizeText(raw.visitSlot, 120),

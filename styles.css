@@ -251,7 +251,7 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .stat-item {
@@ -273,13 +273,16 @@ img {
   color: var(--ink-muted);
 }
 
-.hero-note {
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-  background: #ffffff;
-  border-left: 3px solid var(--ink);
-  padding: 10px 12px;
-  border-radius: 4px;
+.map-link,
+.footer-map-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.map-link:hover,
+.footer-map-link:hover {
+  opacity: 0.72;
 }
 
 /* Buttons */
@@ -540,7 +543,8 @@ img {
   gap: 18px;
 }
 
-.item-card {
+.item-card,
+.item-card-note {
   background: #ffffff;
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
@@ -550,7 +554,13 @@ img {
   transition: border-color 0.15s ease;
 }
 
-.item-card:hover {
+.item-card-note {
+  border-style: dashed;
+  background: #fafafa;
+}
+
+.item-card:hover,
+.item-card-note:hover {
   border-color: #888888;
 }
 
@@ -571,12 +581,14 @@ img {
   margin-bottom: 14px;
 }
 
-.item-card h3 {
+.item-card h3,
+.item-card-note h3 {
   margin: 0 0 6px;
   font-size: 1.03rem;
 }
 
-.item-card p {
+.item-card p,
+.item-card-note p {
   margin: 0 0 16px;
   font-size: 0.89rem;
   color: var(--ink-muted);
@@ -594,6 +606,17 @@ img {
   font-size: 0.88rem;
   cursor: pointer;
   font-family: inherit;
+}
+
+.select-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.select-link-btn:hover {
+  background: var(--gray-soft);
 }
 
 .item-card.selected .select-btn {
@@ -700,6 +723,23 @@ textarea:focus {
   border-color: var(--ink);
 }
 
+.date-range-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.date-range-inputs input[type="date"] {
+  min-width: 0;
+}
+
+.date-range-sep {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
 .checkbox-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -803,15 +843,6 @@ textarea:focus {
   margin: 0 0 12px;
   font-size: 0.92rem;
   color: var(--ink-muted);
-}
-
-.bundle-badge {
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
 }
 
 .result-pre {
@@ -952,5 +983,16 @@ textarea:focus {
   .form-actions .btn,
   .result-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .date-range-inputs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .date-range-sep {
+    text-align: center;
   }
 }
