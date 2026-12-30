@@ -733,6 +733,43 @@ textarea:focus {
   gap: 14px;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--ink);
+  border-left-width: 4px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.form-error strong {
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.form-error p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+}
+
 .form-actions {
   display: flex;
   gap: 12px;
@@ -760,6 +797,12 @@ textarea:focus {
 
 .result-header h3 {
   margin: 0;
+}
+
+.result-desc {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
 }
 
 .bundle-badge {

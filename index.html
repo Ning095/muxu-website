@@ -436,7 +436,7 @@
       <div class="section-head">
         <span class="section-tag">06 / INTEGRATED INQUIRY FORM</span>
         <h2 data-i18n="formTitle">客戶整體需求表單與場勘預約</h2>
-        <p data-i18n="formSub">填寫基本資訊與需求項目，我們將為您提供快速報價試算與線下場勘諮詢安排。</p>
+        <p data-i18n="formSub">填寫基本資訊與需求項目後，系統將自動寄送至官方信箱 muxu.studio13@gmail.com，為您安排報價試算與線下場勘諮詢。</p>
       </div>
 
       <form id="muxu-form" class="inquiry-form card">
@@ -544,21 +544,32 @@
           <textarea id="event-notes" name="eventNotes" rows="3" data-i18n-placeholder="phNotes" placeholder="簡述您的展覽主題、統編需求、預計印製數量或飲品外燴需求..."></textarea>
         </div>
 
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div id="form-error" class="form-error hidden" role="alert" aria-live="assertive">
+          <strong id="form-error-title" data-i18n="errSendTitle">表單送出失敗</strong>
+          <p id="form-error-msg"></p>
+          <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btnSendIg">前往 @muxu.tw IG 私訊（備用） ↗</a>
+        </div>
+
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg" data-i18n="btnSubmit">送出整合需求表單</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" data-i18n="btnSubmit">送出整合需求表單</button>
           <button type="reset" class="btn btn-outline" id="reset-btn" data-i18n="btnReset">清除重填</button>
         </div>
       </form>
 
       <div id="result-panel" class="result-panel card hidden" aria-live="polite">
         <div class="result-header">
-          <h3 data-i18n="resTitle">✓ 已建立您的 Muxu 整合需求摘要</h3>
+          <h3 data-i18n="resTitle">✓ 已自動寄送至 Muxu 官方信箱</h3>
           <span id="bundle-badge" class="bundle-badge hidden" data-i18n="resBundle">符合「設計 × 印刷 × 場地」三合一組合優惠</span>
         </div>
+        <p class="result-desc" data-i18n="resSentDesc">您的需求單已送達 muxu.studio13@gmail.com，我們將儘快透過 Email 或社群與您聯繫報價與場勘時間。</p>
         <pre id="result-text" class="result-pre"></pre>
         <div class="result-actions">
-          <button type="button" id="copy-btn" class="btn btn-primary" data-i18n="btnCopy">複製需求摘要</button>
-          <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btnSendIg">前往 @muxu.tw IG 私訊傳送 ↗</a>
+          <a href="https://www.instagram.com/muxu.tw?knvt=NHl1OGF4Z2RvaGFs&utm_source=qr" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btnSendIg">前往 @muxu.tw IG 私訊（備用） ↗</a>
         </div>
       </div>
     </div>
